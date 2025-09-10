@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>Student Registration System</h1>
+            <p>Manage student records with ease. Add, edit, and delete entries seamlessly.</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Registration Form Section -->
+            <div class="card">
+                <h2>Registration Form</h2>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <input type="text" id="studentName" placeholder="e.g., John Doe">
+                        <span id="studentNameError" class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" placeholder="e.g., 12345">
+                        <span id="studentIdError" class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailId">Email ID</label>
+                        <input type="email" id="emailId" placeholder="e.g., john.doe@example.com">
+                         <span id="emailIdError" class="error-message"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactNo">Contact No</label>
+                        <input type="text" id="contactNo" placeholder="e.g., 9876543210">
+                        <span id="contactNoError" class="error-message"></span>
+                    </div>
+                    <!-- Hidden input for editing state -->
+                    <input type="hidden" id="editIndex">
+                    <!-- Form buttons -->
+                    <div class="form-buttons">
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Register Student</button>
+                        <button type="button" id="updateBtn" class="btn btn-success hidden">Update Student</button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary hidden">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Display Section -->
+            <div class="card">
+                <h2>Registered Students</h2>
+                <div id="tableContainer" class="table-container">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Student ID</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th class="actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentList">
+                            <!-- Student records will be dynamically inserted here -->
+                        </tbody>
+                    </table>
+                     <p id="noRecords">No student records found. Register a student to get started!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
